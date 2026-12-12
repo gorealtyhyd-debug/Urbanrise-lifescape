@@ -1,0 +1,26 @@
+{
+  "name": "lifescape",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The Lifescape landing page: Next.js static export with Tailwind CSS",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "preview": "npx --yes serve@14.2.4 dist -l 4180",
+    "images": "node scripts/images.mjs"
+  },
+  "dependencies": {
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "sharp": "^0.34.0",
+    "tailwindcss": "4.3.5",
+    "typescript": "^5"
+  }
+}

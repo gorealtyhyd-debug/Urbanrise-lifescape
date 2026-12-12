@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+/* Design tokens: each one becomes a Tailwind class, e.g. bg-forest, text-h2, px-page */
+@theme {
+  --breakpoint-*: initial;
+  --breakpoint-sm: 37.5625rem;   /* 601px  tablet */
+  --breakpoint-md: 56.3125rem;   /* 901px  small laptop */
+  --breakpoint-lg: 68.8125rem;   /* 1101px laptop */
+  --breakpoint-nav: 83.8125rem;  /* 1341px full menu */
+
+  --color-*: initial;
+  --color-white: #fff;
+  --color-cream: #fbf8f1;
+  --color-sand: #f3eee3;
+  --color-paper: #fffdf8;
+  --color-ink: #1f1a17;
+  --color-stone: #4b433d;
+  --color-pine: #1f4a3a;
+  --color-pine-deep: #143328;
+  --color-forest: #1e3a2e;
+  --color-forest-deep: #152a21;
+  --color-night: #161d19;
+  --color-sage: #c8d4b8;
+  --color-mist: #e4ebda;
+  --color-alert: #a3321e;
+
+  --font-serif: var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-jost), system-ui, sans-serif;
+
+  --text-h1: clamp(34px, 11.1vw, 60px);
+  --text-h1--line-height: 1.03;
+  --text-h2: clamp(36px, 3.4vw + 23px, 78px);
+  --text-h2--line-height: 1.06;
+  --text-card: clamp(22px, .7vw + 18.5px, 31px);
+  --text-card--line-height: 1.15;
+  --text-body: clamp(17px, .35vw + 15.5px, 20px);
+  --text-body--line-height: 1.6;
+  --text-note: 15px;
+  --text-note--line-height: 1.5;
+  --text-label: 12.5px;
+  --text-label--line-height: 1.45;
+
+  --spacing-page: clamp(20px, 5vw, 80px);
+  --spacing-section: 56px;
+  --spacing-header: 72px;
+
+  --ease-soft: cubic-bezier(.2, .7, .2, 1);
+  --animate-ring: ring 2.6s ease-out;
+  --animate-rise: rise .45s cubic-bezier(.2, .8, .2, 1);
+  @keyframes ring { from { stroke-dashoffset: 308 } }
+  @keyframes rise { from { opacity: 0; transform: translateY(26px) } }
+}
+
+@layer base {
+  @media (width >= 37.5625rem) {
+    :root {
+      --text-h1: min(clamp(40px, 6.9vw, 122px), max(40px, 13svh));
+      --text-note: 15.5px;
+      --text-label: 13px;
+      --spacing-section: clamp(64px, 8vw, 116px);
+      --spacing-header: 84px;
+    }
+  }
+  /* very wide screens: keep the content in a comfortable width */
+  @media (width >= 1700px) {
+    :root { --spacing-page: max(90px, calc((100vw - 1640px) / 2)) }
+  }
+
+  html { scroll-padding-top: var(--spacing-header); -webkit-text-size-adjust: 100%; text-size-adjust: 100% }
+  body { @apply overflow-x-hidden bg-cream font-sans text-body font-light text-ink antialiased }
+  h1, h2, h3 { text-wrap: balance }
+  p { text-wrap: pretty }
+  button { cursor: pointer }
+  :focus-visible { outline: 2px solid var(--color-pine); outline-offset: 3px }
+  dialog::backdrop { background: rgb(14 22 17 / .72); backdrop-filter: blur(5px) }
+  @media (prefers-reduced-motion: reduce) {
+    *, ::before, ::after { animation: none !important; transition: none !important }
+  }
+}
+
+/* thin serif headings with even numerals */
+@utility display {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  letter-spacing: -.01em;
+  font-variant-numeric: lining-nums;
+}
+/* light sans numbers */
+@utility figure {
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -.01em;
+  font-variant-numeric: lining-nums;
+}
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none }
+}
+@utility select-arrow {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%231F1A17' stroke-width='1.6'%3E%3Cpath d='M1 1.5l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+}
+/* soft leaf shadow behind the numbers and the footer */
+@utility leaf-shadow {
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url(/images/leaf-shadow-800.avif) right top / cover;
+    opacity: .18;
+    pointer-events: none;
+  }
+}
