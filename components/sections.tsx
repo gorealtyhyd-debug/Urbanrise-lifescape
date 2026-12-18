@@ -69,14 +69,22 @@ export function Hero() {
           </button>
         </div>
 
-        <dl className="mt-6 grid grid-cols-2 gap-x-4 gap-y-4 border-t border-white/28 pt-5 sm:mt-[clamp(20px,4vh,38px)] sm:grid-cols-4 sm:gap-6 sm:pt-6 lg:flex lg:gap-[clamp(28px,4vw,64px)]">
-          {facts.map(([n, t]) => (
-            <div key={t} className="flex flex-col-reverse justify-end">
-              <dt className={`${label} mt-1.5 tracking-[.08em] opacity-90 sm:mt-2.5 sm:tracking-[.14em]`}>{t}</dt>
-              <dd className="figure text-[clamp(28px,7.5vw,40px)] whitespace-nowrap sm:text-[clamp(30px,3.2vw,52px)]">{typeof n === 'number' && n > 9 ? <CountUp to={n} /> : n}</dd>
-            </div>
-          ))}
-        </dl>
+        <div className="mt-6 flex flex-col gap-4 border-t border-white/28 pt-5 sm:mt-[clamp(20px,4vh,38px)] sm:pt-6 lg:flex-row lg:items-end lg:justify-between lg:gap-8">
+          <dl className="grid grid-cols-2 gap-x-4 gap-y-4 sm:grid-cols-4 sm:gap-6 lg:flex lg:gap-[clamp(28px,4vw,64px)]">
+            {facts.map(([n, t]) => (
+              <div key={t} className="flex flex-col-reverse justify-end">
+                <dt className={`${label} mt-1.5 tracking-[.08em] opacity-90 sm:mt-2.5 sm:tracking-[.14em]`}>{t}</dt>
+                <dd className="figure text-[clamp(28px,7.5vw,40px)] whitespace-nowrap sm:text-[clamp(30px,3.2vw,52px)]">{typeof n === 'number' && n > 9 ? <CountUp to={n} /> : n}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className={`${label} tracking-[.1em] text-white/85 sm:tracking-[.14em] lg:pb-0.5 lg:text-right`}>
+            TG RERA:{' '}
+            <a href={SITE.reraUrl} target="_blank" rel="noopener noreferrer" className="text-white underline decoration-white/35 underline-offset-4 transition-colors hover:text-sage hover:decoration-sage">
+              {SITE.rera}
+            </a>
+          </p>
+        </div>
       </div>
     </section>
   );
@@ -231,7 +239,12 @@ export function Footer() {
         </nav>
         <div className="mt-[26px] flex flex-col justify-between gap-3 border-t border-ink/14 pt-[22px] text-left text-note font-normal sm:mt-11 md:flex-row md:items-end">
           <p className="max-w-[105ch]">{DISCLAIMER}</p>
-          <p className="flex-none">RERA No: {SITE.rera}</p>
+          <p className="flex-none">
+            TG RERA No:{' '}
+            <a href={SITE.reraUrl} target="_blank" rel="noopener noreferrer" className="underline decoration-ink/30 underline-offset-4 transition-colors hover:text-pine hover:decoration-pine">
+              {SITE.rera}
+            </a>
+          </p>
         </div>
       </div>
     </footer>

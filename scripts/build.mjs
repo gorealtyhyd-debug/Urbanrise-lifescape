@@ -33,14 +33,6 @@ function rewriteForSecondary(content, mode) {
       .replaceAll(PRIMARY_ORIGIN, SECONDARY_ORIGIN)
       .replaceAll('__SAME_AS_TOKEN__', sameAsSecondary);
   }
-  if (mode === 'llms') {
-    return content
-      .replace(`> Canonical URL: ${PRIMARY_ORIGIN}/`, `__CANONICAL_TOKEN__`)
-      .replace(`> Also available at: ${SECONDARY_ORIGIN}/`, `__ALT_TOKEN__`)
-      .replaceAll(PRIMARY_ORIGIN, SECONDARY_ORIGIN)
-      .replace('__CANONICAL_TOKEN__', `> Canonical URL: ${SECONDARY_ORIGIN}/`)
-      .replace('__ALT_TOKEN__', `> Also available at: ${PRIMARY_ORIGIN}/`);
-  }
   return content.replaceAll(PRIMARY_ORIGIN, SECONDARY_ORIGIN);
 }
 

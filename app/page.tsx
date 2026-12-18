@@ -2,6 +2,7 @@ import BookButton from '@/components/BookButton';
 import Clubhouse from '@/components/Clubhouse';
 import Compare from '@/components/Compare';
 import EnquiryForm from '@/components/EnquiryForm';
+import FaqSection from '@/components/FaqSection';
 import Gallery from '@/components/Gallery';
 import Header from '@/components/Header';
 import MasterPlan from '@/components/MasterPlan';
@@ -11,6 +12,7 @@ import Viewer from '@/components/Viewer';
 import {Enquire, Footer, Hero, Numbers, Overview, VillaFacts, Wellness} from '@/components/sections';
 import {Amenities, FloorPlans, Location} from '@/components/tabbed';
 import {Eyebrow, H2} from '@/components/ui';
+import {ALL_FAQS} from '@/lib/faqs';
 import {SITE} from '@/lib/site';
 
 // Structured data (@graph) for Google Search, Local/Geo SEO, and Generative AI Search (GEO)
@@ -70,6 +72,7 @@ const facts = {
       ],
       sameAs: SITE.domains.map(d => `${d}/`),
       brand: {'@type': 'Organization', name: 'Urbanrise'},
+      identifier: {'@type': 'PropertyValue', name: 'TG RERA Registration Number', value: SITE.rera},
       url: `${SITE.url}/`,
       description: SITE.description,
       image: `${SITE.url}/share.jpg`,
@@ -90,6 +93,7 @@ const facts = {
       hasMap: 'https://maps.google.com/?q=17.27559,78.41868',
       areaServed: [
         'Rajendranagar',
+        'Pashambanda',
         'Sathamrai',
         'Budvel',
         'Shamshabad',
@@ -135,48 +139,14 @@ const facts = {
     {
       '@type': 'FAQPage',
       '@id': `${SITE.url}/#faq`,
-      mainEntity: [
-        {
-          '@type': 'Question',
-          name: 'What is Urbanrise The Lifescape in Rajendranagar?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Urbanrise The Lifescape is Urbanrise’s 28-acre luxury gated villa community in Rajendranagar (Sathamrai), Hyderabad, offering 228 G+2 4 & 5 BHK villas, two clubhouses, and 46 wellness and lifestyle zones.',
-          },
+      mainEntity: ALL_FAQS.map(item => ({
+        '@type': 'Question',
+        name: item.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: item.answer,
         },
-        {
-          '@type': 'Question',
-          name: 'What are the villa plot sizes and built-up areas at Urbanrise Rajendranagar Villas?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Urbanrise The Lifescape offers G+2 4 & 5 BHK villas on plot sizes ranging from 267 to 650 sq. yds (including 267, 302, 400, and 650 sq. yd plots) with built-up areas from 4,600 to 9,100 sq. ft.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'What is the launch price of Urbanrise The Lifescape villas in Rajendranagar?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Villas at Urbanrise The Lifescape are launching at ₹8 Cr onwards, with an early EOI benefit of ₹50 lakhs. Model villas of 302 and 400 sq. yds are open to visit.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Where are Urbanrise Rajendranagar Villas located and what is nearby?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Urbanrise The Lifescape is located at Sathamrai Colony in Rajendranagar, South Hyderabad, with direct connectivity via the Outer Ring Road (ORR), NH 44, and PVNR Expressway to Gachibowli, Financial District, RGI Airport Shamshabad, Budvel, Attapur, Kismathpur, and Mehdipatnam.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'What wellness and sports amenities are included at The Lifescape?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'The community includes two clubhouses (main clubhouse and senior citizen clubhouse), cold plunge and cryotherapy, swimming pool deck, four pickleball courts, tennis court, cricket nets, badminton courts, yoga deck and lawn, outdoor gym, Zen garden, aroma garden, and an organic greenhouse.',
-          },
-        },
-      ],
+      })),
     },
   ],
 };
@@ -206,6 +176,7 @@ export default function Page() {
         <Sports />
         <Gallery />
         <Location />
+        <FaqSection />
         <Enquire />
       </main>
       <Footer />

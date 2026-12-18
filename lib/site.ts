@@ -66,6 +66,10 @@ export const SITE = {
     'The Lifescape Price',
     'The Lifescape Brochure',
     'The Lifescape Model Villa',
+    'Urbanrise The Lifescape RERA',
+    'The Lifescape RERA Number',
+    'P02400011453',
+    'TG RERA P02400011453',
     // Configurations & property types
     '4 BHK Villas in Rajendranagar',
     '5 BHK Villas in Rajendranagar',
@@ -89,6 +93,8 @@ export const SITE = {
     'Villas in Sathamrai',
     'Projects in Sathamrai',
     'Villas near Sathamrai Colony',
+    'Villas in Pashambanda',
+    'Projects in Pashambanda',
     'Villas in Budvel',
     'Projects in Budvel',
     'New Projects near Budvel',
@@ -125,7 +131,8 @@ export const SITE = {
     country: 'IN',
   },
   phone: 'to be added',
-  rera: 'Coming soon',
+  rera: 'P02400011453',
+  reraUrl: 'https://rerait.telangana.gov.in/',
 };
 
 /** Where enquiries go. Fill in crmWebhookUrl (Privyr), endpoint, or whatsapp. */
@@ -159,6 +166,7 @@ export const LINKS = [
   ['Amenities', 'amenities'],
   ['Gallery', 'gallery'],
   ['Location', 'location'],
+  ['FAQs', 'faqs'],
 ] as const;
 
 export const HERO = [

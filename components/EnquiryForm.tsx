@@ -35,8 +35,8 @@ function Field({label, error, wide, children}: {label: string; error?: string; w
 }
 
 const SUBMITTED_KEY = 'lifescape_enquiry_submitted';
-const INITIAL_DELAY_MS = 6000;
-const REOPEN_DELAY_MS = 8000;
+const INITIAL_DELAY_MS = 15000;
+const REOPEN_DELAY_MS = 15000;
 
 /** The enquiry pop-up. Opens from any element with data-enquire="Heading", and auto-opens on schedule until submitted. */
 export default function EnquiryForm() {
@@ -269,7 +269,7 @@ export default function EnquiryForm() {
               <Field label="Message" wide="col-span-2"><textarea name="message" rows={2} placeholder="Anything you'd like us to know" className={`${FIELD} border-ink/20 py-3`} /></Field>
               <button disabled={state === 'sending'} className={`${btn('pine', 'h-[54px] px-6 tracking-[.15em] sm:h-[56px] sm:px-8 sm:tracking-[.17em]')} col-span-2 mt-1 disabled:opacity-60`}>{state === 'sending' ? 'Sending' : 'Submit enquiry'} <Arrow /></button>
               {state === 'failed' && <p role="alert" className="col-span-2 text-center text-note font-normal text-alert">That did not go through. Check your connection and try again.</p>}
-              <p className="col-span-2 mx-auto max-w-[46ch] text-center text-[13.5px] leading-normal text-[#6b6259] sm:text-[14px]">By submitting, you agree to be contacted by an authorised channel partner about Urbanrise The Lifescape.</p>
+              <p className="col-span-2 mx-auto max-w-[46ch] text-center text-[13.5px] leading-normal text-[#6b6259] sm:text-[14px]">By submitting, you agree to be contacted by an authorised channel partner about Urbanrise The Lifescape · TG RERA: {SITE.rera}.</p>
             </form>
           )}
         </div>
