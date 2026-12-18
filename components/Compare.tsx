@@ -1,5 +1,5 @@
 'use client';
-import {useRef, useState} from 'react';
+import {useEffect, useRef, useState} from 'react';
 import {Segment} from './Tabs';
 import {Pic} from './ui';
 
@@ -9,6 +9,7 @@ const STOPS = [100, 50, 0];
 export default function Compare() {
   const [x, setX] = useState(50);
   const raf = useRef(0);
+  useEffect(() => () => cancelAnimationFrame(raf.current), []);
   const glide = (to: number) => {
     cancelAnimationFrame(raf.current);
     const start = performance.now(), from = x;
@@ -26,12 +27,12 @@ export default function Compare() {
         <Pic name="wide-evening" alt="Villa in the evening" className="absolute inset-0 size-full object-cover" />
       </div>
       <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 w-0.5 -translate-x-1/2 bg-white" style={{left: `${x}%`}}>
-        <span className="absolute top-1/2 left-1/2 grid size-[62px] -translate-1/2 place-items-center rounded-full bg-cream text-pine shadow-xl">
-          <svg viewBox="0 0 26 12" className="w-[26px] fill-none stroke-current stroke-[1.5]"><path d="M7 1L2 6l5 5M19 1l5 5-5 5" /></svg>
+        <span className="absolute top-1/2 left-1/2 grid size-12 -translate-1/2 place-items-center rounded-full bg-cream text-pine shadow-xl sm:size-[62px]">
+          <svg viewBox="0 0 26 12" className="w-5 fill-none stroke-current stroke-[1.5] sm:w-[26px]"><path d="M7 1L2 6l5 5M19 1l5 5-5 5" /></svg>
         </span>
       </div>
       <input type="range" min={0} max={100} value={x} aria-label="Compare day and evening" onChange={e => { cancelAnimationFrame(raf.current); setX(+e.target.value); }} className="absolute inset-0 size-full cursor-ew-resize touch-pan-y opacity-0" />
-      <div className="absolute bottom-6 left-1/2 w-[min(290px,80%)] -translate-x-1/2 sm:w-auto">
+      <div className="absolute bottom-4 left-1/2 z-10 w-[min(290px,86%)] -translate-x-1/2 sm:bottom-6 sm:w-auto">
         <Segment items={['Day', 'Both', 'Evening']} at={STOPS.indexOf(Math.round(x))} onPick={i => glide(STOPS[i])} />
       </div>
     </div>

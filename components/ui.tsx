@@ -31,10 +31,10 @@ export function Section({id, tone, className = '', children}: {id: string; tone:
   );
 }
 
-export function Eyebrow({children, light = false, center = false, className = ''}: {children: ReactNode; light?: boolean; center?: boolean; className?: string}) {
+export function Eyebrow({children, light = false, center = false, className = '', projectName = false}: {children: ReactNode; light?: boolean; center?: boolean; className?: string; projectName?: boolean}) {
   const line = 'h-px w-7 flex-none bg-current opacity-60 sm:w-12';
   return (
-    <p className={`flex items-center gap-3 text-label font-normal tracking-[.14em] uppercase sm:gap-[18px] sm:tracking-[.22em] ${center ? 'justify-center' : ''} ${light ? 'text-sage' : 'text-pine'} ${className}`}>
+    <p data-project-name={projectName || undefined} className={`flex items-center gap-3 text-label font-normal tracking-[.14em] uppercase sm:gap-[18px] sm:tracking-[.22em] ${center ? 'justify-center' : ''} ${light ? 'text-sage' : 'text-pine'} ${className}`}>
       <span className={line} />
       {children}
       {center && <span className={line} />}

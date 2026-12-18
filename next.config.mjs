@@ -6,5 +6,6 @@ export default {
   distDir: production ? 'dist' : '.next',
   images: {unoptimized: true},
   reactStrictMode: true,
+  allowedDevOrigins: ['**.run.app', '**.googleusercontent.com', 'localhost', '127.0.0.1'],
   turbopack: {root: import.meta.dirname},
 };

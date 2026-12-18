@@ -1,5 +1,5 @@
 'use client';
-import {useRef} from 'react';
+import {useEffect, useRef} from 'react';
 import {CLUB} from '@/lib/site';
 import {PauseIcon} from './PauseIcon';
 import {Arrow, Eyebrow, H2, Pic, Section, label} from './ui';
@@ -9,10 +9,15 @@ import {useAutoplay} from './useAutoplay';
 export default function Clubhouse() {
   const raf = useRef(0), goal = useRef<number | null>(null);
 
+  useEffect(() => () => cancelAnimationFrame(raf.current), []);
+
   const slide = (dir: 1 | -1) => {
-    const row = ref.current!;
+    const row = ref.current;
+    if (!row) return;
     const cards = row.children as HTMLCollectionOf<HTMLElement>;
+    if (cards.length < 2) return;
     const step = cards[1].offsetLeft - cards[0].offsetLeft, set = step * CLUB.length;
+    if (step <= 0) return;
     if (goal.current !== null) { cancelAnimationFrame(raf.current); row.scrollLeft = goal.current; }
     // the row holds two sets of cards: hop back one set unseen, then slide on
     if (dir > 0 && row.scrollLeft >= set - 2) row.scrollLeft -= set;
@@ -43,12 +48,12 @@ export default function Clubhouse() {
           <button type="button" aria-label={paused ? 'Resume sliding' : 'Pause sliding'} onClick={toggle} className={`${round} motion-reduce:hidden`}><PauseIcon paused={paused} /></button>
         </div>
       </div>
-      <div ref={ref} tabIndex={0} role="region" aria-label="A day at the clubhouses" onPointerDown={() => { cancelAnimationFrame(raf.current); goal.current = null; }} className="relative no-scrollbar flex gap-4 overflow-x-auto">
+      <div ref={ref} tabIndex={0} role="region" aria-label="A day at the clubhouses" onPointerDown={() => { cancelAnimationFrame(raf.current); goal.current = null; }} className="relative no-scrollbar flex gap-3 overflow-x-auto sm:gap-4">
         {[...CLUB, ...CLUB].map(([img, time, title, note], i) => (
-          <article key={i} aria-hidden={i >= CLUB.length || undefined} className="relative h-[430px] w-[min(78vw,400px)] flex-none overflow-hidden bg-forest-deep text-white sm:h-[clamp(440px,42vw,580px)]">
+          <article key={i} aria-hidden={i >= CLUB.length || undefined} className="relative h-[380px] w-[min(80vw,360px)] flex-none overflow-hidden bg-forest-deep text-white sm:h-[clamp(440px,42vw,580px)] sm:w-[min(72vw,400px)]">
             <Pic name={img} alt={i < CLUB.length ? title : ''} sizes="400px" className="absolute inset-0 size-full object-cover" />
             <span className="absolute inset-0 bg-linear-to-b from-transparent from-40% to-night/85" />
-            <div className="absolute inset-x-0 bottom-0 p-[22px]">
+            <div className="absolute inset-x-0 bottom-0 p-[18px] sm:p-[22px]">
               <p className={`${label} mb-2 tracking-[.14em] text-sage`}>{time}</p>
               <h3 className="display text-card">{title}</h3>
               <p className="mt-1.5 text-note font-normal opacity-90">{note}</p>

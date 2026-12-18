@@ -4,8 +4,9 @@
   "private": true,
   "description": "The Lifescape landing page: Next.js static export with Tailwind CSS",
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
+    "dev": "next dev -p 3000 -H 0.0.0.0",
+    "build": "node scripts/build.mjs",
+    "lint": "tsc --noEmit",
     "preview": "npx --yes serve@14.2.4 dist -l 4180",
     "images": "node scripts/images.mjs"
   },

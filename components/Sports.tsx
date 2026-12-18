@@ -12,7 +12,7 @@ export default function Sports() {
   return (
     <Section id="sports" tone="mist">
       <Head eyebrow="Outdoor living" title={<>Play, every <em>single day.</em></>} text="Courts, nets and trails for every age, a walk away from home." />
-      <div ref={ref} className="relative flex h-[600px] flex-col gap-2 sm:h-[680px] sm:gap-2.5 md:h-[clamp(460px,44vw,600px)] md:flex-row">
+      <div ref={ref} className="relative flex h-[540px] flex-col gap-2 sm:h-[640px] sm:gap-2.5 md:h-[clamp(460px,44vw,600px)] md:flex-row">
         {SPORTS.map(([img, title, note], i) => {
           const on = i === open;
           return (
@@ -20,8 +20,8 @@ export default function Sports() {
               className={`relative min-h-0 min-w-0 basis-0 overflow-hidden bg-forest-deep text-left text-white transition-[flex-grow] duration-800 ease-[cubic-bezier(.6,0,.2,1)] ${on ? 'grow-[4.2]' : 'grow'}`}>
               <Pic name={img} alt={title} sizes="(min-width:901px) 55vw, 100vw" className="absolute inset-0 size-full object-cover" />
               <span className="absolute inset-0 bg-linear-to-b from-transparent from-40% to-night/85" />
-              <span className={`absolute inset-x-0 bottom-0 px-[18px] py-3.5 ${on ? 'md:p-6' : 'md:px-3 md:py-5'}`}>
-                <span className="display block text-[23px] leading-[1.15] whitespace-nowrap md:text-[clamp(20px,1.55vw,29px)]">{title}</span>
+              <span className={`absolute inset-x-0 bottom-0 px-4 py-3 ${on ? 'md:p-6' : 'md:px-2.5 md:py-4'}`}>
+                <span className={`display block leading-[1.15] whitespace-nowrap ${on ? 'text-[23px] md:text-[clamp(24px,2vw,32px)]' : 'text-[20px] md:truncate md:text-[clamp(14px,1.25vw,21px)]'}`}>{title}</span>
                 <span className={`block max-w-[380px] text-note font-normal transition-opacity duration-400 ${on ? 'mt-2 opacity-90 delay-350' : 'h-0 overflow-hidden opacity-0'}`}>{note}</span>
               </span>
             </button>

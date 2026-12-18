@@ -18,7 +18,7 @@ export default function Gallery() {
             {/* captions show on hover; touch screens always see them */}
             <Tile img={img} title={title} sizes={large ? '(min-width:601px) 50vw, 100vw' : '(min-width:601px) 25vw, 50vw'}
               className="aspect-square h-full [@media(hover:hover)]:[&>span]:opacity-0 [@media(hover:hover)]:[&>span]:transition-opacity [@media(hover:hover)]:[&>span]:duration-400 [@media(hover:hover)]:hover:[&>span]:opacity-100 [@media(hover:hover)]:focus-visible:[&>span]:opacity-100"
-              caption={large ? 'p-[22px]' : 'px-3 py-2.5 md:p-[22px]'} size={large ? 'text-card' : 'text-[19px] leading-[1.15] md:text-card'} />
+              caption={large ? 'p-4 sm:p-[22px]' : 'px-2.5 py-2 sm:px-3 sm:py-2.5 md:p-[22px]'} size={large ? 'text-card' : 'text-[16px] leading-[1.15] sm:text-[19px] md:text-card'} />
           </div>
         ))}
       </div>

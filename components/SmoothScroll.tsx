@@ -38,19 +38,20 @@ export default function SmoothScroll() {
       run();
     };
     const click = (e: MouseEvent) => {
-      const a = (e.target as Element).closest<HTMLAnchorElement>('a[href^="#"]');
+      if (!(e.target instanceof Element)) return;
+      const a = e.target.closest<HTMLAnchorElement>('a[href^="#"]');
       if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
       const place = document.getElementById(a.hash.slice(1));
       if (!place) return;
       e.preventDefault();
       stop();
       now = scrollY;
-      const header = document.querySelector('header')!.offsetHeight;
+      const header = document.querySelector('header')?.offsetHeight ?? 0;
       target = a.hash === '#top' ? 0 : limit(place.getBoundingClientRect().top + scrollY - header);
       jump = {from: now, to: target, start: performance.now(), time: Math.min(1600, 700 + Math.abs(target - now) * 0.12)};
       // the open phone menu locks scrolling for a moment, so start on the next frame
       requestAnimationFrame(run);
-      history.pushState(null, '', a.hash);
+      try { history.pushState(null, '', a.hash); } catch {}
       place.tabIndex = -1;
       place.style.outline = 'none';
       place.focus({preventScroll: true});
